@@ -61,32 +61,25 @@ public class QuanLyThuVien {
             System.out.println("Không tìm thấy sách nào chứa từ khóa: " + tuKhoa);
         }
     }
-
-    public static int SSTheoNam(ArrayList<Sach> DSach, int nam) {
-        int dem = 0;
-        for (Sach s : DSach) {
-            if (s.getNamXuatBan() == nam) {
-                dem++;
-            }
-        }
-        return dem; 
-    }
-
     public static void thongKeTheoNamXuatBan(ArrayList<Sach> DSach) {
-        System.out.println("\n========== THỐNG KÊ SÁCH THEO NĂM ==========");
+        System.out.println("\n-----THỐNG KÊ SÁCH THEO NĂM-------");
         
-        ArrayList<Integer> namDem = new ArrayList<>();
         
+        ArrayList<Integer> namThongKe = new ArrayList<>();
         for (Sach s : DSach) {
-            int namXet = s.getNamXuatBan();
+            if (!namThongKe.contains(s.getNamXuatBan()))
+                namThongKe.add(s.getNamXuatBan());
             
-            if (!namDem.contains(namXet)) {
-                int soLuong = SSTheoNam(DSach, namXet);
-                
-                System.out.println("Năm " + namXet + ": " + soLuong + " cuốn");
-                
-                namDem.add(namXet);
+        }
+        for(int nam:namThongKe)
+        {
+            int dem=0;
+            for(Sach s:DSach)
+            {
+                if(s.getNamXuatBan()==nam)
+                    dem++;
             }
+            System.out.println("Năm" + nam + " có " + dem + " quyển ");
         }
     }
 }
