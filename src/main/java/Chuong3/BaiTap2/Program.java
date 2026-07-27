@@ -60,7 +60,7 @@ public class Program {
 
     public static void hienThiDanhSach(ArrayList<NhanVien> NV1) {
         System.out.println("\nDANH SÁCH NHÂN VIÊN VÀ TIỀN LƯƠNG");
-        if (NV1.size() == 0) {
+        if (NV1.isEmpty()) {
             System.out.println("Danh sách trống!");
             return;
         }

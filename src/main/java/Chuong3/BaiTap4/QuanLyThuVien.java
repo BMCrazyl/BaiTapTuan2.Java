@@ -62,28 +62,31 @@ public class QuanLyThuVien {
         }
     }
 
+    public static int SSTheoNam(ArrayList<Sach> DSach, int nam) {
+        int dem = 0;
+        for (Sach s : DSach) {
+            if (s.getNamXuatBan() == nam) {
+                dem++;
+            }
+        }
+        return dem; 
+    }
+
     public static void thongKeTheoNamXuatBan(ArrayList<Sach> DSach) {
         System.out.println("\n========== THỐNG KÊ SÁCH THEO NĂM ==========");
         
-        ArrayList<Integer> namDaDem = new ArrayList<>();
+        ArrayList<Integer> namDem = new ArrayList<>();
         
         for (Sach s : DSach) {
             int namXet = s.getNamXuatBan();
             
-            if (!namDaDem.contains(namXet)) {
-                int dem = 0;
+            if (!namDem.contains(namXet)) {
+                int soLuong = SSTheoNam(DSach, namXet);
                 
-                for (Sach s2 : DSach) {
-                    if (s2.getNamXuatBan() == namXet) {
-                        dem++;
-                    }
-                }
+                System.out.println("Năm " + namXet + ": " + soLuong + " cuốn");
                 
-                System.out.println("Năm " + namXet + ": " + dem + " cuốn");
-                
-                namDaDem.add(namXet);
+                namDem.add(namXet);
             }
         }
     }
 }
-
